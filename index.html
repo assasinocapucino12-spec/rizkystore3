@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIZKY STORE - Link Bio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body {
+            background: #0f0f0f;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+            height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden;
+        }
+
+        /* --- LOADING SCREEN --- */
+        #loading-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 10000;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 1s ease;
+        }
+        #loading-video { width: 85%; max-width: 350px; border-radius: 20px; }
+
+        /* --- GLASS CARD STYLE --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(25px) saturate(160%);
+            -webkit-backdrop-filter: blur(25px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px 25px; border-radius: 40px;
+            width: 90%; max-width: 380px; text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            display: none; opacity: 0; transition: 0.6s;
+        }
+
+        #store-ui { 
+            max-height: 85vh; 
+            overflow-y: auto; 
+            padding: 30px 20px;
+            scrollbar-width: none; 
+        }
+        #store-ui::-webkit-scrollbar { display: none; }
+
+        /* --- STORE CONTENT --- */
+        .store-header { font-size: 12px; font-weight: bold; margin-bottom: 20px; color: #fff; opacity: 0.8; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        .category-label { text-align: left; font-size: 11px; color: #00ff88; margin: 20px 0 10px 5px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .item-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 15px; background: rgba(255,255,255,0.03);
+            border-radius: 15px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .item-name { font-size: 11px; color: #eee; text-align: left; flex: 1; padding-right: 10px; line-height: 1.4; }
+        .item-name span { text-decoration: line-through; color: #666; font-size: 10px; margin-left: 5px; }
+        .price-green { color: #00ff88; font-weight: bold; font-size: 12px; white-space: nowrap; }
+
+        .payment-box {
+            background: rgba(255,255,255,0.05); padding: 15px;
+            border-radius: 15px; margin: 20px 0; font-weight: bold; color: #fff;
+            border: 1px solid rgba(255,255,255,0.1); font-size: 18px; letter-spacing: 2px;
+        }
+
+        .benefit-wrap { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 20px; }
+        .tag { font-size: 9px; padding: 5px 10px; border-radius: 10px; background: rgba(0,255,136,0.1); color: #00ff88; border: 1px solid rgba(0,255,136,0.2); font-weight: bold; }
+
+        .note-red {
+            background: rgba(255, 77, 77, 0.1); color: #ff8888;
+            padding: 12px; border-radius: 15px; font-size: 10px; margin-bottom: 25px;
+            border-left: 4px solid #ff4d4d; text-align: left; line-height: 1.4;
+        }
+
+        .buy-link {
+            background: linear-gradient(90deg, #3a47d5, #00d2ff);
+            color: white; padding: 18px; border-radius: 20px;
+            text-decoration: none; display: block; font-weight: bold; font-size: 14px;
+            box-shadow: 0 10px 25px rgba(58, 71, 213, 0.4);
+        }
+
+        /* --- PROFILE --- */
+        .profile-img { width: 105px; height: 105px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); margin-bottom: 20px; object-fit: cover; }
+        .time-badge { background: rgba(255,255,255,0.07); color: #fff; padding: 8px 25px; border-radius: 30px; font-size: 14px; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.1); display: inline-block; }
+        .btn-link { flex: 1; padding: 14px; border-radius: 15px; text-decoration: none; color: #fff; font-size: 13px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; gap: 5px; }
+        .close-btn { width: 45px; height: 45px; background: rgba(255, 77, 77, 0.2); color: #ff4d4d; border: 1px solid rgba(255, 77, 77, 0.3); border-radius: 50%; cursor: pointer; margin-top: 10px; font-size: 18px; }
+        .footer-text { margin-top: 25px; font-size: 9px; color: rgba(255,255,255,0.2); letter-spacing: 3px; text-transform: uppercase; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="loading-screen">
+        <video id="loading-video" muted playsinline><source src="https://files.catbox.moe/zumk68.mp4" type="video/mp4"></video>
+    </div>
+
+    <div class="glass-card" id="main-ui">
+        <img src="https://files.catbox.moe/zddoeu.jpg" alt="Profile" class="profile-img">
+        <h1 style="color:white; font-size:24px;">RIZKY STORE</h1>
+        <p style="color:rgba(255,255,255,0.5); font-size:12px; margin-bottom:15px;">web ini dibuat oleh RIZKY STORE</p>
+        <div class="time-badge" id="clock">00.00.00</div>
+        <div style="display:flex; gap:10px; margin-bottom:30px;">
+            <a href="https://chat.whatsapp.com/INBcMp3FmvP3ibUhfT2cL7?mode=gi_t" class="btn-link">💬 Group Chat</a>
+            <a href="https://whatsapp.com/channel/0029Vb7kV01IN9iqQymySt2C" class="btn-link">📢 Saluran</a>
+        </div>
+        <button class="close-btn" onclick="toggleStore()">✕</button>
+        <div class="footer-text">RIZKY STORE</div>
+    </div>
+
+    <div class="glass-card" id="store-ui">
+        <div class="store-header">📂 LIST DISKON FILE ALL DEVICE BY RIZKY STORE REAL</div>
+        
+        <p class="category-label">FILE FF ORI / MAX</p>
+        <div class="item-row">
+            <div class="item-name">HOLOGRAM BLUE INVIS GLOWAL FF ORI <span>25K</span></div>
+            <div class="price-green">5K</div>
+        </div>
+        <div class="item-row">
+            <div class="item-name">HOLOGRAM SENJATA FF ORI <span>27K</span></div>
+            <div class="price-green">5K</div>
+        </div>
+
+        <p class="category-label">EASY DRAG VIP</p>
+        <div class="item-row">
+            <div class="item-name">EASY DRAG 50% VIP <span>25K</span></div>
+            <div class="price-green">10K</div>
+        </div>
+        <div class="item-row">
+            <div class="item-name">EASY DRAG 60% VIP <span>25K</span></div>
+            <div class="price-green">10K</div>
+        </div>
+        <div class="item-row">
+            <div class="item-name">EASY DRAG 70% VIP <span>25K</span></div>
+            <div class="price-green">10K</div>
+        </div>
+        <div class="item-row">
+            <div class="item-name">EASY DRAG 80% VIP <span>25K</span></div>
+            <div class="price-green">10K</div>
+        </div>
+        <div class="item-row">
+            <div class="item-name">EASY DRAG 90% VIP <span>25K</span></div>
+            <div class="price-green">10K</div>
+        </div>
+
+        <p class="category-label">AIM & ROOT VIP</p>
+        <div class="item-row">
+            <div class="item-name">AIMHEAD OB52 VVIP (ROOT) <span>25K</span></div>
+            <div class="price-green">10K</div>
+        </div>
+        <div class="item-row">
+            <div class="item-name">AIMLOCK PLUS (ROOT) <span>25K</span></div>
+            <div class="price-green">10K</div>
+        </div>
+        <div class="item-row">
+            <div class="item-name">SET ELITE CS / RANKED <span>10K</span></div>
+            <div class="price-green">5K</div>
+        </div>
+
+        <p class="category-label">HOLOGRAM PACKS</p>
+        <div class="item-row">
+            <div class="item-name">HOLOGRAM BLANCO PACK <span>27K</span></div>
+            <div class="price-green">5K</div>
+        </div>
+        <div class="item-row">
+            <div class="item-name">HOLOGRAM BLUE PACK <span>27K</span></div>
+            <div class="price-green">5K</div>
+        </div>
+
+        <p class="category-label">💳 PAYMENT METHOD</p>
+        <div class="payment-box">QRIS</div>
+
+        <p class="category-label">🏷️ BASIC BENEFIT</p>
+        <div class="benefit-wrap">
+            <span class="tag">FREE PEMASANGAN</span>
+            <span class="tag">FREE SETTING</span>
+            <span class="tag">ANTIBAN ✅</span>
+            <span class="tag">ANTIBL ✅</span>
+            <span class="tag">AMAN SS00 ✅</span>
+            <span class="tag">WORKK 💯</span>
+        </div>
+
+        <div class="note-red">
+            🚨 NOTE: FILE HANYA MEMPERMUDAH HEADSHOT BUKAN AUTO HEADSHOT
+        </div>
+
+        <a href="https://wa.me/6287779464868?text=Halo%20Rizky%20Store,%20saya%20minat%20beli%20file" class="buy-link">MINAT BUY KESINI ⤵️</a>
+        
+        <div class="footer-text" style="margin-top:30px;">© 2026 RIZKY XIT REAL X AFIFXSTORE REAL</div>
+    </div>
+
+    <script>
+        const video = document.getElementById('loading-video');
+        const loader = document.getElementById('loading-screen');
+        const mainUI = document.getElementById('main-ui');
+        const storeUI = document.getElementById('store-ui');
+
+        window.addEventListener('load', () => { video.play(); });
+
+        video.onended = function() {
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    mainUI.style.display = 'block';
+                    setTimeout(() => { mainUI.style.opacity = '1'; }, 50);
+                }, 800);
+            }, 3000); 
+        };
+
+        function toggleStore() {
+            mainUI.style.opacity = '0';
+            setTimeout(() => {
+                mainUI.style.display = 'none';
+                storeUI.style.display = 'block';
+                setTimeout(() => { storeUI.style.opacity = '1'; }, 50);
+            }, 400);
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').innerText = h + '.' + m + '.' + s;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
